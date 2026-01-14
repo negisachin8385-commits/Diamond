@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Diamond Price Prediction</title>
+</head>
+<body>
+
+  <h2>Diamond Price Prediction</h2>
+
+  <label>Carat:</label>
+  <input type="number" id="carat" step="0.01"><br><br>
+
+  <label>Cut (Encoded):</label>
+  <input type="number" id="cut"><br><br>
+
+  <label>Color (Encoded):</label>
+  <input type="number" id="color"><br><br>
+
+  <label>Clarity (Encoded):</label>
+  <input type="number" id="clarity"><br><br>
+
+  <button onclick="predictPrice()">Predict Price</button>
+
+  <h3 id="result"></h3>
+
+  <script>
+    function predictPrice() {
+      const data = {
+        carat: document.getElementById("carat").value,
+        cut: document.getElementById("cut").value,
+        color: document.getElementById("color").value,
+        clarity: document.getElementById("clarity").value
+      };
+
+      fetch("http://localhost:5000/predict", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      })
+      .then(response => response.json())
+      .then(result => {
+        document.getElementById("result").innerText =
+          "Predicted Price: $" + result.price;
+      })
+      .catch(error => {
+        console.error("Error:", error);
+      });
+    }
+  </script>
+
+</body>
+</html>
